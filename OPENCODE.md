@@ -1,8 +1,8 @@
 # OpenCode — harness benchmark report
 
-**Status: PASS** (7/7 scenarios verified) · **OpenCode 2.6.4** · **Ubuntu 26.04.1 LTS** · **x86_64** · **[run #1](https://github.com/ribauderie/HarnessAnalysis/actions/runs/50506562669)**
+**Status: PASS** (7/7 scenarios verified) · **OpenCode 2.6.4** · **Ubuntu 26.04.1 LTS** · **x86_64** · **[run #3](https://github.com/ribauderie/HarnessAnalysis/actions/runs/50507100141)**
 
-Generated automatically by [`scripts/render_opencode_report.py`](scripts/render_opencode_report.py) from [`results/opencode/latest.json`](results/opencode/latest.json). Run timestamp: `2026-12-19T15:44:20Z` · origin: `github-actions` · event: `push`.
+Generated automatically by [`scripts/render_opencode_report.py`](scripts/render_opencode_report.py) from [`results/opencode/latest.json`](results/opencode/latest.json). Run timestamp: `2026-12-19T15:49:43Z` · origin: `github-actions` · event: `push`.
 
 This benchmark measures the **harness itself** — installation cost, process startup, request anatomy, tool-call round trips, streaming throughput, session continuation, server startup, CLI latency, memory, and disk footprint — against a deterministic local OpenAI-compatible mock provider. Model quality is out of scope.
 
@@ -10,31 +10,31 @@ This benchmark measures the **harness itself** — installation cost, process st
 
 | Metric | Value | Notes |
 |---|---|---|
-| Installer end-to-end | 1.98 s | download 117.3 ms + install 1,859.2 ms |
+| Installer end-to-end | 2.43 s | download 300.3 ms + install 2,128.6 ms |
 | Installed binary | 257.95 MB | sha256 `8d9d02c4bc67` |
-| Cold `opencode run` | 2,096 ms | fresh profile · 2 LLM requests · exit 0 |
-| Warm `opencode run` | 1,286 ms | same profile, new session |
-| Tool loop | 1,359 ms | 2 tool calls (23.0 ms in tools) · 3 main LLM turns |
-| Streaming 512 tokens | 12,800.0 tok/s | event span 40.0 ms · 51,175.0 chars/s |
-| Injected 250 ms model delay | 1,510 ms wall | delta vs warm simple: 223.5 ms |
-| `opencode serve` startup | 318.2 ms | to HTTP 200 `/api/info` · 146.9 MB RSS |
-| Peak child RSS | 601.6 MB | max of wait4 `ru_maxrss` and sampled process tree |
-| Profile footprint | 1.32 MiB | data 1.32 MiB · DB 1.26 MiB · logs 55.8 KiB |
+| Cold `opencode run` | 2,569 ms | fresh profile · 2 LLM requests · exit 0 |
+| Warm `opencode run` | 1,549 ms | same profile, new session |
+| Tool loop | 1,667 ms | 2 tool calls (27.0 ms in tools) · 3 main LLM turns |
+| Streaming 512 tokens | 7,013.7 tok/s | event span 73.0 ms · 28,041.1 chars/s |
+| Injected 250 ms model delay | 2,068 ms wall | delta vs warm simple: 518.6 ms |
+| `opencode serve` startup | 408.4 ms | to HTTP 200 `/api/info` · 147.6 MB RSS |
+| Peak child RSS | 595.4 MB | max of wait4 `ru_maxrss` and sampled process tree |
+| Profile footprint | 1.32 MiB | data 1.32 MiB · DB 1.26 MiB · logs 56.5 KiB |
 
 ## Environment
 
 | Field | Value |
 |---|---|
 | GitHub Actions | yes |
-| Workflow run | [run #1](https://github.com/ribauderie/HarnessAnalysis/actions/runs/50506562669) — OpenCode benchmark |
+| Workflow run | [run #3](https://github.com/ribauderie/HarnessAnalysis/actions/runs/50507100141) — OpenCode benchmark |
 | Event / ref | push / main |
-| Commit | `2c7f667950d1` |
+| Commit | `1dfbfd9fd191` |
 | Repository | [ribauderie/HarnessAnalysis](https://github.com/ribauderie/HarnessAnalysis) |
-| Runner | GitHub Actions 1000000293 · ubuntu26 20261214.36.1 |
+| Runner | GitHub Actions 1000000295 · ubuntu26 20261214.36.1 |
 | Runner OS / arch | Linux / X64 |
 | Operating system | Ubuntu 26.04.1 LTS (7.0.0-1024-azure) |
 | Architecture | x86_64 |
-| CPU | AMD EPYC 7763 64-Core Processor · 4 logical CPUs |
+| CPU | Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz · 4 logical CPUs |
 | Memory | 15.61 GiB |
 | Disk (sandbox filesystem) | 85.58 GiB free of 144.35 GiB |
 | Python | 3.14.4 |
@@ -48,15 +48,15 @@ This benchmark measures the **harness itself** — installation cost, process st
 | Install metric | Value |
 |---|---|
 | Installer URL | `https://opencode.ai/install` |
-| Script download | HTTP 200 · 18.5 KiB · 102.7 ms (curl total; connect 76.3 ms, TTFB 102.4 ms) |
-| Download wall time | 117.3 ms |
-| Installer execution | 1,859 ms |
-| Total install | 1,976 ms (1.98 s) |
+| Script download | HTTP 200 · 18.5 KiB · 283.2 ms (curl total; connect 114.7 ms, TTFB 281.6 ms) |
+| Download wall time | 300.3 ms |
+| Installer execution | 2,129 ms |
+| Total install | 2,429 ms (2.43 s) |
 | Version reported | `2.6.4` (`opencode v2.6.4`) |
 | Binary path | `/home/runner/work/_temp/opencode-install-home/.opencode/bin/opencode` → `/home/runner/work/_temp/opencode-install-home/.opencode/bin/opencode` |
 | Binary size | 270,481,584 bytes (257.951 MB) |
 | SHA-256 | `8d9d02c4bc679046fe5bf91b9f6a073b35f6a0993da8d37f72b330208cb5be77` |
-| Installer log | 1,065 bytes (tail below) |
+| Installer log | 1,145 bytes (tail below) |
 
 <details><summary>Installer log tail</summary>
 
@@ -79,13 +79,13 @@ For more information visit https://opencode.ai/docs
 
 | Scenario | Exit | Verified | Wall (ms) | First req / first main (ms) | LLM reqs (all/title/main) | Tokens in / out | Tools | Peak RSS (MB) | Event span (ms) |
 |---|---|---|---|---|---|---|---|---|---|
-| `cold_simple` | 0 | yes | 2,096 | 1,905 / 1,940 | 2 / 1 / 1 | 6,633 / 1 | 0 | 601.6 | 11.0 |
-| `warm_simple` | 0 | yes | 1,286 | 1,137 / 1,170 | 2 / 1 / 1 | 6,633 / 1 | 0 | 410.7 | 11.0 |
-| `tool_loop` | 0 | yes | 1,359 | 1,139 / 1,167 | 4 / 1 / 3 | 20,180 / 17 | 2 | 406.1 | 87.0 |
-| `stream_512` | 0 | yes | 1,355 | 1,161 / 1,199 | 2 / 1 / 1 | 6,638 / 512 | 0 | 428.7 | 40.0 |
-| `delay_250` | 0 | yes | 1,510 | 1,111 / 1,144 | 2 / 1 / 1 | 6,634 / 1 | 0 | 401.1 | 10.0 |
-| `continue_1` | 0 | yes | 1,420 | 1,247 / 1,288 | 2 / 1 / 1 | 6,639 / 1 | 0 | 413.9 | 9.0 |
-| `continue_2` | 0 | yes | 1,473 | 1,334 / 1,334 | 1 / 0 / 1 | 6,673 / 2 | 0 | 395.4 | 11.0 |
+| `cold_simple` | 0 | yes | 2,569 | 2,215 / 2,275 | 2 / 1 / 1 | 6,633 / 1 | 0 | 595.4 | 14.0 |
+| `warm_simple` | 0 | yes | 1,549 | 1,407 / 1,433 | 2 / 1 / 1 | 6,633 / 1 | 0 | 398.4 | 15.0 |
+| `tool_loop` | 0 | yes | 1,667 | 1,392 / 1,417 | 4 / 1 / 3 | 20,180 / 17 | 2 | 416.7 | 117.0 |
+| `stream_512` | 0 | yes | 1,770 | 1,523 / 1,550 | 2 / 1 / 1 | 6,638 / 512 | 0 | 420.3 | 73.0 |
+| `delay_250` | 0 | yes | 2,068 | 1,654 / 1,683 | 2 / 1 / 1 | 6,634 / 1 | 0 | 408.6 | 18.0 |
+| `continue_1` | 0 | yes | 1,855 | 1,670 / 1,699 | 2 / 1 / 1 | 6,639 / 1 | 0 | 410.8 | 14.0 |
+| `continue_2` | 0 | yes | 1,829 | 1,653 / 1,653 | 1 / 0 / 1 | 6,673 / 2 | 0 | 413.2 | 18.0 |
 
 Verification details:
 
@@ -108,30 +108,30 @@ Every fresh headless session produces a title-generation request and one or more
 
 | Req | Kind | Offset (ms) | Duration (ms) | TTFB (ms) | Body (B) | Msgs (roles) | Tool results | Tools offered | Stream | SSE events | Out tok | Notes |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|
-| 1 | title | 1,905 | 0.4 | 0.2 | 2,145 | 2 (su) | 0 | 0 | yes | 3 | 2 | [bench:simple] |
-| 2 | main | 1,940 | 0.6 | 0.3 | 26,533 | 2 (su) | 0 | 12 | yes | 4 | 1 | [bench:simple] |
+| 1 | title | 2,215 | 0.4 | 0.3 | 2,145 | 2 (su) | 0 | 0 | yes | 3 | 2 | [bench:simple] |
+| 2 | main | 2,275 | 0.6 | 0.4 | 26,533 | 2 (su) | 0 | 12 | yes | 4 | 1 | [bench:simple] |
 
 **`tool_loop`** — 4 recorded request(s)
 
 | Req | Kind | Offset (ms) | Duration (ms) | TTFB (ms) | Body (B) | Msgs (roles) | Tool results | Tools offered | Stream | SSE events | Out tok | Notes |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|
-| 1 | title | 1,139 | 0.3 | 0.2 | 2,218 | 2 (su) | 0 | 0 | yes | 3 | 2 | [bench:tool] |
-| 2 | main | 1,167 | 0.4 | 0.3 | 26,606 | 2 (su) | 0 | 12 | yes | 4 | 8 | [bench:tool] · tool→write |
-| 3 | main | 1,216 | 0.7 | 0.3 | 26,916 | 4 (suat) | 1 | 12 | yes | 4 | 8 | [bench:tool] · tool→read |
-| 4 | main | 1,254 | 0.6 | 0.3 | 27,202 | 6 (suatat) | 2 | 12 | yes | 3 | 1 | [bench:tool] |
+| 1 | title | 1,392 | 0.3 | 0.2 | 2,218 | 2 (su) | 0 | 0 | yes | 3 | 2 | [bench:tool] |
+| 2 | main | 1,417 | 0.5 | 0.4 | 26,606 | 2 (su) | 0 | 12 | yes | 4 | 8 | [bench:tool] · tool→write |
+| 3 | main | 1,476 | 0.6 | 0.4 | 26,916 | 4 (suat) | 1 | 12 | yes | 4 | 8 | [bench:tool] · tool→read |
+| 4 | main | 1,526 | 0.5 | 0.4 | 27,202 | 6 (suatat) | 2 | 12 | yes | 3 | 1 | [bench:tool] |
 
 **`continue_2`** — 1 recorded request(s)
 
 | Req | Kind | Offset (ms) | Duration (ms) | TTFB (ms) | Body (B) | Msgs (roles) | Tool results | Tools offered | Stream | SSE events | Out tok | Notes |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|
-| 1 | main | 1,334 | 0.6 | 0.4 | 26,694 | 4 (suau) | 0 | 12 | yes | 3 | 2 | [bench:continue:2] · history has ALPHA |
+| 1 | main | 1,653 | 0.8 | 0.5 | 26,694 | 4 (suau) | 0 | 12 | yes | 3 | 2 | [bench:continue:2] · history has ALPHA |
 
 ## Tool execution
 
 | Scenario | Tool | Status | Duration (ms) | Input | Output preview |
 |---|---|---|---|---|---|
-| `tool_loop` | `write` | completed | 12.0 | `{"path": "mock_output.txt", "content": "hello from mock\n"}` | Created file successfully: mock_output.txt |
-| `tool_loop` | `read` | completed | 11.0 | `{"path": "mock_output.txt"}` | Read file mock_output.txt, lines 1-1 1: hello from mock |
+| `tool_loop` | `write` | completed | 15.0 | `{"path": "mock_output.txt", "content": "hello from mock\n"}` | Created file successfully: mock_output.txt |
+| `tool_loop` | `read` | completed | 12.0 | `{"path": "mock_output.txt"}` | Read file mock_output.txt, lines 1-1 1: hello from mock |
 
 File assertion: `mock_output.txt` exists=True, bytes=16, content_ok=True; tool sequence ok=True.
 
@@ -153,38 +153,38 @@ File assertion: `mock_output.txt` exists=True, bytes=16, content_ok=True; tool s
 
 | Measurement | Stream (512 tokens) | Injected 250 ms delay |
 |---|---|---|
-| Wall (ms) | 1,355 | 1,510 |
-| Event span (ms) | 40.0 | 10.0 |
-| First request (ms) | 1,161 | 1,111 |
-| Main request duration, mock side (ms) | 11.4 | 250.9 |
+| Wall (ms) | 1,770 | 2,068 |
+| Event span (ms) | 73.0 | 18.0 |
+| First request (ms) | 1,523 | 1,654 |
+| Main request duration, mock side (ms) | 18.8 | 250.8 |
 | Output tokens | 512 | 1 |
-| Tokens/s (event clock) | 12,800.0 | — |
-| Tokens/s (mock request clock) | 44,872.9 | — |
-| Chars/s (event clock) | 51,175.0 | — |
+| Tokens/s (event clock) | 7,013.7 | — |
+| Tokens/s (mock request clock) | 27,263.0 | — |
+| Chars/s (event clock) | 28,041.1 | — |
 | Mock response bytes | 105,519 | 1,273 |
 | Injected sleep (ms) | — | 250 |
 
-Latency sanity check: `delay_250` wall minus `warm_simple` wall = 223.5 ms for an injected 250 ms provider sleep; the remainder is run-to-run noise.
+Latency sanity check: `delay_250` wall minus `warm_simple` wall = 518.6 ms for an injected 250 ms provider sleep; the remainder is run-to-run noise.
 
 ## CLI command latency
 
 | Command | Exit | Wall (ms) | Peak RSS (MB) | stdout (B) | Verified | stdout preview |
 |---|---|---|---|---|---|---|
-| `opencode --version` | 0 | 119.2 | 88.9 | 16 | yes | opencode v2.6.4 |
-| `opencode --help` | 0 | 124.2 | 89.2 | 2,367 | n/a | DESCRIPTION OpenCode command line interface USAGE opencode <subcommand> [flags] [<directory>] ARGUMENTS directory string Directory to start OpenCode in (optional) FLAGS --standalone Run with a private server instead of the background service --server string Co |
-| `opencode --standalone models` | 0 | 1,413 | 367.6 | 302 | yes | mock/mock-model opencode/big-pickle opencode/deepseek-v4.1-flash-free opencode/flint-v1.1-free opencode/hy4-flash-free opencode/iceman-free opencode/mimo-v2.6-flash-free opencode/muse-ember-1.1-free opencode/nemotron-3.5-lightning-free opencode/nemotron-3.5-su |
-| `opencode debug paths` | 0 | 127.6 | 88.9 | 833 | n/a | home /tmp/opencode/harnessanalysis-opencode-4hqip83c/home data /tmp/opencode/harnessanalysis-opencode-4hqip83c/home/.local/share/opencode cache /tmp/opencode/harnessanalysis-opencode-4hqip83c/home/.cache/opencode config /tmp/opencode/harnessanalysis-opencode-4 |
-| `opencode --standalone stats --json` | 0 | 537.3 | 241.2 | 1,189 | n/a | { "range": { "from": 1767225600000, "to": 1797695060470 }, "sessions": 6, "subagents": 0, "prompts": 7, "steps": 9, "tokens": { "input": 60030, "output": 535, "reasoning": 0, "cache": { "read": 0, "write": 0 } }, "cost": 0, "tools": { "mode": "detail", "totals |
+| `opencode --version` | 0 | 147.0 | 88.5 | 16 | yes | opencode v2.6.4 |
+| `opencode --help` | 0 | 142.7 | 89.2 | 2,367 | n/a | DESCRIPTION OpenCode command line interface USAGE opencode <subcommand> [flags] [<directory>] ARGUMENTS directory string Directory to start OpenCode in (optional) FLAGS --standalone Run with a private server instead of the background service --server string Co |
+| `opencode --standalone models` | 0 | 1,665 | 399.2 | 302 | yes | mock/mock-model opencode/big-pickle opencode/deepseek-v4.1-flash-free opencode/flint-v1.1-free opencode/hy4-flash-free opencode/iceman-free opencode/mimo-v2.6-flash-free opencode/muse-ember-1.1-free opencode/nemotron-3.5-lightning-free opencode/nemotron-3.5-su |
+| `opencode debug paths` | 0 | 118.1 | 88.9 | 833 | n/a | home /tmp/opencode/harnessanalysis-opencode-ds3bt1_p/home data /tmp/opencode/harnessanalysis-opencode-ds3bt1_p/home/.local/share/opencode cache /tmp/opencode/harnessanalysis-opencode-ds3bt1_p/home/.cache/opencode config /tmp/opencode/harnessanalysis-opencode-d |
+| `opencode --standalone stats --json` | 0 | 524.7 | 242.7 | 1,189 | n/a | { "range": { "from": 1767225600000, "to": 1797695382782 }, "sessions": 6, "subagents": 0, "prompts": 7, "steps": 9, "tokens": { "input": 60030, "output": 535, "reasoning": 0, "cache": { "read": 0, "write": 0 } }, "cost": 0, "tools": { "mode": "detail", "totals |
 
 ## `opencode serve` API
 
 | Serve metric | Value |
 |---|---|
-| Command | `/home/runner/work/_temp/opencode-install-home/.opencode/bin/opencode serve --hostname 127.0.0.1 --port 42149` |
+| Command | `/home/runner/work/_temp/opencode-install-home/.opencode/bin/opencode serve --hostname 127.0.0.1 --port 46463` |
 | Ready | yes |
-| Startup to HTTP 200 `/api/info` | 318.2 ms |
+| Startup to HTTP 200 `/api/info` | 408.4 ms |
 | HTTP status | 200 |
-| RSS while serving | 146.9 MB (VmRSS 148,772 KiB, VmHWM 150,472 KiB, tree sampled 148,772 KiB) |
+| RSS while serving | 147.6 MB (VmRSS 148,440 KiB, VmHWM 151,100 KiB, tree sampled 148,440 KiB) |
 | Terminated cleanly (SIGTERM) | yes |
 | Exit code after shutdown | 143 |
 | API info keys | `version`, `pid`, `hostname`, `urls`, `paths`, `capabilities` |
@@ -192,19 +192,19 @@ Latency sanity check: `delay_250` wall minus `warm_simple` wall = 223.5 ms for a
 `GET /api/info` response (truncated to 1,800 chars):
 
 ```json
-{"version":"2.6.4","pid":2641,"hostname":"runnervmee2he","urls":["http://127.0.0.1:42149"],"paths":{"tmp":"/tmp/opencode/harnessanalysis-opencode-4hqip83c/tmp/opencode"},"capabilities":{"persistentPty":true}}
+{"version":"2.6.4","pid":2638,"hostname":"runnervmee2he","urls":["http://127.0.0.1:46463"],"paths":{"tmp":"/tmp/opencode/harnessanalysis-opencode-ds3bt1_p/tmp/opencode"},"capabilities":{"persistentPty":true}}
 ```
 
-Process logs: stdout `server listening on http://127.0.0.1:42149 server password <redacted>` · stderr ``
+Process logs: stdout `server listening on http://127.0.0.1:46463 server password <redacted>` · stderr ``
 
 ## Disk footprint
 
 | Component | Bytes | Human | Share of profile |
 |---|---|---|---|
-| Profile total | 1,380,168 | 1.32 MiB | 100.0% |
-| Data dir | 1,380,168 | 1.32 MiB | 100.0% |
-| Database files | 1,323,008 | 1.26 MiB | 95.9% |
-| Logs | 57,160 | 55.8 KiB | 4.1% |
+| Profile total | 1,380,860 | 1.32 MiB | 100.0% |
+| Data dir | 1,380,860 | 1.32 MiB | 100.0% |
+| Database files | 1,323,008 | 1.26 MiB | 95.8% |
+| Logs | 57,852 | 56.5 KiB | 4.2% |
 | Cache dir | 0 | 0 B | 0.0% |
 | Config dir | 0 | 0 B | 0.0% |
 | State dir | 0 | 0 B | 0.0% |
@@ -217,14 +217,15 @@ Largest files in the isolated profile:
 | Relative path | Bytes | KiB |
 |---|---|---|
 | `.local/share/opencode/opencode.db` | 1,323,008 | 1,292.0 |
-| `.local/share/opencode/log/opencode.log` | 57,160 | 55.8 |
+| `.local/share/opencode/log/opencode.log` | 57,852 | 56.5 |
 
 ## Run history
 
 | Generated (UTC) | Run | OpenCode | Runner / arch | Cold (ms) | Warm (ms) | Tool loop (ms) | Stream (tok/s) | Serve startup (ms) | Peak RSS (MB) | Scenarios |
 |---|---|---|---|---|---|---|---|---|---|---|
 | 2026-12-19 15:42:55 UTC | local | `2.6.4` | local / aarch64 | 12,802 | 9,761 | 5,924 | 1,882.3 | 1,174 | 495.9 | 7/7 |
-| 2026-12-19 15:44:20 UTC | [run #1](https://github.com/ribauderie/HarnessAnalysis/actions/runs/50506562669) ← this report | `2.6.4` | GitHub Actions 1000000293 / x86_64 | 2,096 | 1,286 | 1,359 | 12,800.0 | 318.2 | 601.6 | 7/7 |
+| 2026-12-19 15:44:20 UTC | [run #1](https://github.com/ribauderie/HarnessAnalysis/actions/runs/50506562669) | `2.6.4` | GitHub Actions 1000000293 / x86_64 | 2,096 | 1,286 | 1,359 | 12,800.0 | 318.2 | 601.6 | 7/7 |
+| 2026-12-19 15:49:43 UTC | [run #3](https://github.com/ribauderie/HarnessAnalysis/actions/runs/50507100141) ← this report | `2.6.4` | GitHub Actions 1000000295 / x86_64 | 2,569 | 1,549 | 1,667 | 7,013.7 | 408.4 | 595.4 | 7/7 |
 
 History grows once per benchmark run via [`results/opencode/history.jsonl`](results/opencode/history.jsonl); the workflow commits the new entry and regenerated report.
 
@@ -251,10 +252,10 @@ History grows once per benchmark run via [`results/opencode/history.jsonl`](resu
 - [Report renderer](scripts/render_opencode_report.py)
 - [Workflow](.github/workflows/opencode.yml)
 - [Project README](README.md)
-- [This GitHub Actions run](https://github.com/ribauderie/HarnessAnalysis/actions/runs/50506562669)
+- [This GitHub Actions run](https://github.com/ribauderie/HarnessAnalysis/actions/runs/50507100141)
 - [Workflow runs](https://github.com/ribauderie/HarnessAnalysis/actions/workflows/opencode.yml)
-- Raw per-scenario events and mock request logs: `results/opencode/raw/20261219T154407Z/` (uploaded as a workflow artifact, not committed)
+- Raw per-scenario events and mock request logs: `results/opencode/raw/20261219T154926Z/` (uploaded as a workflow artifact, not committed)
 
 ---
 
-*Generated 2026-12-19 15:44:20 UTC by `scripts/render_opencode_report.py` for [HarnessAnalysis](https://github.com/ribauderie/HarnessAnalysis).*
+*Generated 2026-12-19 15:49:43 UTC by `scripts/render_opencode_report.py` for [HarnessAnalysis](https://github.com/ribauderie/HarnessAnalysis).*
