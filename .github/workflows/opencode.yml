@@ -1,0 +1,75 @@
+name: OpenCode benchmark
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - ".github/workflows/opencode.yml"
+      - "benchmarks/opencode/**"
+      - "scripts/render_opencode_report.py"
+  schedule:
+    - cron: "17 4 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: opencode-benchmark-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  opencode:
+    name: OpenCode on ubuntu-latest
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Install OpenCode (measured)
+        run: bash benchmarks/opencode/install.sh
+
+      - name: Run OpenCode benchmark suite
+        id: bench
+        continue-on-error: true
+        run: python3 benchmarks/opencode/measure.py --out results/opencode
+
+      - name: Render OPENCODE.md
+        if: always()
+        run: python3 scripts/render_opencode_report.py --out OPENCODE.md
+
+      - name: Upload benchmark artifacts
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: opencode-benchmark-${{ github.run_id }}
+          path: |
+            results/opencode
+            OPENCODE.md
+          if-no-files-found: warn
+          retention-days: 30
+
+      - name: Commit updated results
+        if: always()
+        shell: bash
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          for f in OPENCODE.md results/opencode/latest.json results/opencode/history.jsonl results/opencode/install.json; do
+            if [ -e "$f" ]; then git add "$f"; fi
+          done
+          if git diff --cached --quiet; then
+            echo "No benchmark changes to commit."
+            exit 0
+          fi
+          git commit -m "bench(opencode): update results [skip ci]"
+          git pull --rebase --autostash origin main
+          git push origin HEAD:main
+
+      - name: Fail job if benchmark failed
+        if: steps.bench.outcome == 'failure'
+        run: exit 1

@@ -1,0 +1,4 @@
+__pycache__/
+*.pyc
+results/opencode/raw/
+results/opencode/install.log

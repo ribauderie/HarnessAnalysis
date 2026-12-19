@@ -1,0 +1,45 @@
+{
+  "timestamp": "2026-12-19T15:25:18Z",
+  "platform": {
+    "system": "Linux",
+    "machine": "aarch64",
+    "python": "3.14.4"
+  },
+  "installer": {
+    "url": "https://opencode.ai/install",
+    "http_code": 200,
+    "script_bytes": 18930,
+    "download_seconds": 0.356283,
+    "download_ms": 356.28,
+    "connect_ms": 157.73,
+    "starttransfer_ms": 332.83
+  },
+  "download_wall_ms": 608.41,
+  "install_exec_ms": 175944.62,
+  "install_exec_seconds": 175.9446,
+  "total_ms": 176553.03,
+  "total_seconds": 176.553,
+  "binary_path": "/tmp/opencode-install-home/.opencode/bin/opencode",
+  "binary_realpath": "/tmp/opencode-install-home/.opencode/bin/opencode",
+  "binary_bytes": 263965688,
+  "binary_mb": 251.737,
+  "sha256": "a1cff60557f9e7d24bf25be40f791d8ce7f588a741b18fe30878dca33558ace0",
+  "version_raw": "opencode v2.6.4",
+  "version": "2.6.4",
+  "install_home": "/tmp/opencode-install-home",
+  "installer_log_bytes": 119979,
+  "installer_log_tail": [
+    "Installed version: 2.4.5.",
+    "Installing opencode version: 2.6.4",
+    "#=#=#",
+    "##O#-#",
+    "\u2584",
+    "\u2588\u2580\u2580\u2588 \u2588\u2580\u2580\u2588 \u2588\u2580\u2580\u2588 \u2588\u2580\u2580\u2584 \u2588\u2580\u2580\u2580 \u2588\u2580\u2580\u2588 \u2588\u2580\u2580\u2588 \u2588\u2580\u2580\u2588",
+    "\u2588\u2591\u2591\u2588 \u2588\u2591\u2591\u2588 \u2588\u2580\u2580\u2580 \u2588\u2591\u2591\u2588 \u2588\u2591\u2591\u2591 \u2588\u2591\u2591\u2588 \u2588\u2591\u2591\u2588 \u2588\u2580\u2580\u2580",
+    "\u2580\u2580\u2580\u2580 \u2588\u2580\u2580\u2580 \u2580\u2580\u2580\u2580 \u2580  \u2580 \u2580\u2580\u2580\u2580 \u2580\u2580\u2580\u2580 \u2580\u2580\u2580\u2580 \u2580\u2580\u2580\u2580",
+    "OpenCode includes free models, to start:",
+    "cd <project>  # Open directory",
+    "opencode      # Run command",
+    "For more information visit https://opencode.ai/docs"
+  ]
+}
